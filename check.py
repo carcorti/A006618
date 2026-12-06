@@ -112,7 +112,7 @@ def main():
     bfile, afile, maxima, rows = reconstruct()
     require((ROOT / 'data/b006618.txt').read_bytes() == bfile.encode('ascii'), 'b-file differs')
     require((ROOT / 'data/a006618.txt').read_bytes() == afile.encode('ascii'), 'a-file differs')
-    paper = (ROOT / 'paper/A006618_v1.tex').read_text(encoding='utf-8')
+    paper = (ROOT / 'paper/A006618.tex').read_text(encoding='utf-8')
     for n in range(11, 15):
         row = fr'{n} & ${n}\times{n+1}$ & {maxima[n]} & {maxima[n]+1} ' + r'\\'
         require(row in paper.splitlines(), f'manuscript table at n={n}')

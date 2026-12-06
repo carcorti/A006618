@@ -1,6 +1,6 @@
 # Zarankiewicz's problem for n X (n+1) matrices
 
-Carlo Corti, [OEIS A006618](https://oeis.org/A006618).
+Carlo Corti, [OEIS A006618](https://oeis.org/A006618). Package v1.0.1. [GitHub repository](https://github.com/carcorti/A006618) · [Zenodo concept DOI](https://doi.org/10.5281/zenodo.24897908)
 
 The term `a(n)` is the least number of ones that forces an all-one `2 X 4` submatrix in an `n X (n+1)` binary matrix. Write `z(r,c;2,4)` for the maximum weight of an avoiding `r X c` matrix. Then `a(n) = z(n,n+1;2,4) + 1`.
 
@@ -12,7 +12,8 @@ For `n = 15`, delete one row from a putative avoiding matrix of weight `W`. Each
 
 | File | Role |
 |---|---|
-| `paper/A006618_v1.tex` | Monolithic note with the proof, explicit witness and bibliography. |
+| `paper/A006618.tex` | Monolithic note with the proof, explicit witness and bibliography. |
+| `paper/A006618.pdf` | Compiled copy of the note. |
 | `data/inputs.tsv` | Factual source extract with columns `source`, `rows`, `columns`, `quantity`, `value`. `threshold` is an OEIS value and `maximum` counts ones in an avoiding matrix. `OEIS-A006618` denotes revision 17, `Kay-A.3` denotes Table A.3, and `A006619-v1.0.1` denotes the versioned deposit cited above. |
 | `data/b006618.txt` | Consecutive `n a(n)` pairs for `n = 3..15`. |
 | `data/a006618.txt` | Documentary witness at `n = 15`. The header gives the index, threshold and matrix weight, followed by 15 rows of 16 bits each. |
@@ -33,8 +34,8 @@ To build the note with a standard TeX Live installation, use a temporary output 
 
 ```sh
 build_dir=$(mktemp -d)
-pdflatex -halt-on-error -interaction=nonstopmode -output-directory="$build_dir" paper/A006618_v1.tex
-pdflatex -halt-on-error -interaction=nonstopmode -output-directory="$build_dir" paper/A006618_v1.tex
+pdflatex -halt-on-error -interaction=nonstopmode -output-directory="$build_dir" paper/A006618.tex
+pdflatex -halt-on-error -interaction=nonstopmode -output-directory="$build_dir" paper/A006618.tex
 ```
 
-The compiled note is `A006618_v1.pdf` in that directory. Consult `CITATION.cff` for citation metadata and `LICENSE` for the MIT license. The A006618 DOI in the draft citation metadata is a placeholder for later publication.
+The compiled note is `A006618.pdf` in that directory. Consult `CITATION.cff` for citation metadata and `LICENSE` for the MIT license. The [Zenodo concept DOI](https://doi.org/10.5281/zenodo.24897908) identifies the release series.

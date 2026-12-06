@@ -9,9 +9,9 @@ authors:
 abstract: "Exact source values and a reproducible proof witness for the extension of OEIS A006618 through a(15) = 107."
 repository-code: "https://github.com/carcorti/A006618"
 license: MIT
-version: "1.0"
-doi: 10.5281/zenodo.xxxxxxxx
-url: "https://doi.org/10.5281/zenodo.xxxxxxxx"
+version: "1.0.1"
+doi: 10.5281/zenodo.24897908
+url: "https://doi.org/10.5281/zenodo.24897908"
 keywords:
   - Zarankiewicz problem
   - OEIS A006618
@@ -23,5 +23,5 @@ preferred-citation:
     - given-names: Carlo
       family-names: Corti
   year: 2026
-  doi: 10.5281/zenodo.xxxxxxxx
-  url: "https://doi.org/10.5281/zenodo.xxxxxxxx"
+  doi: 10.5281/zenodo.24897908
+  url: "https://doi.org/10.5281/zenodo.24897908"
