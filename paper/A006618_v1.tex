@@ -1,0 +1,115 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,booktabs,microtype}
+\usepackage[margin=25mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\hypersetup{
+  pdftitle={Zarankiewicz's problem for n x (n+1) matrices},
+  pdfauthor={Carlo Corti},
+  pdfsubject={Five additional terms of OEIS A006618 for the 2 x 4 threshold}
+}
+\title{Zarankiewicz's problem for $n\times(n+1)$ matrices\\[0.35em]
+  \large The $2\times4$ threshold and five additional terms of OEIS A006618}
+\author{Carlo Corti}
+\date{December 6, 2026}
+
+\begin{document}
+\maketitle
+
+For OEIS A006618~\cite{oeis}, let $a(n)$ be the least number of ones
+that forces an all-one $2\times4$ submatrix in an $n\times(n+1)$ binary
+matrix. Write $z(r,c;2,4)$ for the maximum number of ones in an
+$r\times c$ binary matrix avoiding that submatrix. Changing ones to
+zeros preserves avoidance, so an avoiding matrix of maximum weight
+also gives avoiding matrices at every smaller weight. Thus
+\[
+  a(n)=z(n,n+1;2,4)+1.
+\]
+
+\section*{Four values from Kay's table}
+
+In Kay's Table~A.3~\cite{kay}, the horizontal coordinate is the number
+of matrix rows and the vertical coordinate is the number of matrix
+columns. The cells $(n,n+1)$ give the following maxima. The same
+conversion agrees with the existing OEIS terms for $4\le n\le10$.
+
+\begin{center}
+\begin{tabular}{rcrr}
+\toprule
+$n$ & Matrix size & Kay's maximum & $a(n)$ \\
+\midrule
+11 & $11\times12$ & 67 & 68 \\
+12 & $12\times13$ & 76 & 77 \\
+13 & $13\times14$ & 86 & 87 \\
+14 & $14\times15$ & 98 & 99 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{The term at $n=15$}
+
+\paragraph{Upper bound.}
+Consider an avoiding $15\times16$ matrix with $W$ ones and row
+weights $r_1,\ldots,r_{15}$. Deleting row $i$ gives an avoiding
+$14\times16$ matrix with $W-r_i$ ones. The result for
+A006619~\cite[\S6]{corti} gives $z(14,16;2,4)=99$. Therefore
+$W-r_i\le99$ for each $i$. Since $\sum_{i=1}^{15}r_i=W$, summing gives
+$14W\le15\cdot99=1485$, hence $W\le106$. The result used here for
+$14\times16$ relies on Kay's auxiliary bound $z(13,16;2,4)\le93$.
+
+\paragraph{Matching construction.}
+Index the rows and the first fifteen columns by the nonzero vectors
+of $\mathbb F_2^4$. Put a one in position $(v,h)$ when $v\cdot h=0$
+over $\mathbb F_2$. This gives the point--hyperplane incidence matrix
+of $\mathrm{PG}(3,2)$. Each row has seven ones. For distinct $v,w$,
+the two linear equations $v\cdot h=0$ and $w\cdot h=0$ are independent
+and have three nonzero solutions. Each pair of rows therefore has ones
+in exactly three common columns. Appending a column with a single one
+preserves these intersections and gives an avoiding matrix with
+$15\cdot7+1=106$ ones.
+
+The bounds give $z(15,16;2,4)=106$ and therefore $\boxed{a(15)=107}$.
+
+\section*{Explicit $15\times16$ matrix}
+
+The row and column vectors are in increasing order of their four-bit
+integer labels from 1 through 15. The final column has its single one
+in the first row. The displayed matrix has 106 ones, with exactly
+three common ones in each of the 105 pairs of rows.
+
+\begin{verbatim}
+0101010101010101
+1001100110011000
+0011001100110010
+1110000111100000
+0100101101001010
+1000011110000110
+0010110100101100
+1111111000000000
+0101010010101010
+1001100001100110
+0011001011001100
+1110000000011110
+0100101010110100
+1000011001111000
+0010110011010010
+\end{verbatim}
+
+\begin{thebibliography}{9}
+\bibitem{oeis}
+OEIS Foundation Inc., \emph{A006618, Zarankiewicz's problem}.
+\url{https://oeis.org/A006618}.
+
+\bibitem{kay}
+Andrew Kay, \emph{Efficient algorithms for the Zarankiewicz problem},
+author manuscript, 19 April 2016, Table~A.3, p.~37.
+\href{https://andrewkay.name/maths/Efficient_algorithms_for_the_Zarankiewicz_problem.pdf#page=37}{Table~A.3}.
+
+\bibitem{corti}
+Carlo Corti, \emph{The order-14 Zarankiewicz threshold in OEIS A006619},
+Zenodo, 2026, release~v1.0.1.
+\href{https://doi.org/10.5281/zenodo.24891975}{DOI 10.5281/zenodo.24891975}.
+\end{thebibliography}
+\end{document}

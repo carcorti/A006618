@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying note if you use these results."
+type: software
+title: "A006618 Zarankiewicz thresholds and verification"
+authors:
+  - given-names: Carlo
+    family-names: Corti
+    email: carlo.corti@outlook.com
+abstract: "Exact source values and a reproducible proof witness for the extension of OEIS A006618 through a(15) = 107."
+repository-code: "https://github.com/carcorti/A006618"
+license: MIT
+version: "1.0"
+doi: 10.5281/zenodo.xxxxxxxx
+url: "https://doi.org/10.5281/zenodo.xxxxxxxx"
+keywords:
+  - Zarankiewicz problem
+  - OEIS A006618
+  - projective geometry
+preferred-citation:
+  type: article
+  title: "Zarankiewicz's problem for n x (n+1) matrices. The 2 x 4 threshold and five additional terms of OEIS A006618"
+  authors:
+    - given-names: Carlo
+      family-names: Corti
+  year: 2026
+  doi: 10.5281/zenodo.xxxxxxxx
+  url: "https://doi.org/10.5281/zenodo.xxxxxxxx"
